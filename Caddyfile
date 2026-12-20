@@ -1,0 +1,10 @@
+# Serves the built React app inside the container.
+# HTTPS and /api are handled by the Caddy in front of it on the Pi.
+:80 {
+	root * /srv
+	encode gzip
+
+	# React Router handles the URLs, so unknown paths like /my-guides get index.html
+	try_files {path} /index.html
+	file_server
+}
