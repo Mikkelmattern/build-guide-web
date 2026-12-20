@@ -1,0 +1,29 @@
+/* Sections on the left, the form on the right */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  text-align: left;
+}
+
+.tree {
+  list-style: none;
+  padding: 0;
+}
+
+.tree li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #333;
+}
+
+/* One column on narrow screens */
+@media (max-width: 700px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,12 @@
+.modes {
+  display: flex;
+  gap: 8px;
+}
+
+.error {
+  color: crimson;
+}
+
+.tree {
+  padding: 0;
+}

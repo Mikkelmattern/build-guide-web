@@ -1,0 +1,42 @@
+/* Shared by all forms */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+  text-align: left;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form input,
+.form select,
+.form textarea {
+  padding: 8px;
+  font: inherit;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+/* Fields in a row share the width equally */
+.row label {
+  flex: 1;
+  min-width: 0;
+}
+
+.error {
+  color: crimson;
+}
+
+.success {
+  color: seagreen;
+}
