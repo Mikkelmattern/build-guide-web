@@ -25,7 +25,6 @@ export default function App() {
               <Route path="/my-guides">
                   <Route index element={<MyGuides />} />
                   <Route path=":id" element={<GuideEditor />} />
-                  <Route path=":id/edit" element={<GuideEdit />} />
               </Route>
           </Route>
 
