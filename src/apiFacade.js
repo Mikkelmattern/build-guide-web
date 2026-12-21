@@ -100,6 +100,8 @@ export const revealNode = (id) => request("POST", `/nodes/${id}/reveal`);
 /** Hides a node and everything under it again. */
 export const hideNode = (id) => request("DELETE", `/nodes/${id}/reveal`);
 
+export const resetReveals = (guideId) => request("DELETE", `/guides/${guideId}/reveal`);
+
 /** Gets all games, for the dropdown when creating a guide. */
 export const getGames = () => request("GET", "/games");
 
@@ -119,6 +121,8 @@ export const publishGuide = (id) => request("POST", `/guides/${id}/publish`);
 
 /** Makes a guide a draft again. */
 export const unpublishGuide = (id) => request("DELETE", `/guides/${id}/publish`);
+
+export const updateNode = (id, changes) => request("PUT", `/nodes/${id}`, changes);
 
 /**
  * Adds a node to a guide.

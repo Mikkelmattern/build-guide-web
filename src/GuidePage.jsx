@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getGuide, hideNode, revealNode } from "./apiFacade";
+import { getGuide, hideNode, revealNode, resetReveals } from "./apiFacade";
 import GuideNode from "./GuideNode";
 import styles from "./GuidePage.module.css";
 
@@ -34,6 +34,17 @@ export default function GuidePage() {
     }
   }
 
+    async function handleReset() {
+        if (!window.confirm("Hide every section in this guide again?")) return;
+        try {
+            setError("");
+            await resetReveals(id);
+            setVersion(version + 1); // reload the guide so everything shows as hidden
+        } catch (e) {
+            setError(e.message);
+        }
+    }
+
   if (!guide) return <p>{error || "Loading..."}</p>;
 
   return (
@@ -48,6 +59,7 @@ export default function GuidePage() {
         <button disabled={mode === "FASTEST"} onClick={() => setMode("FASTEST")}>
           Fastest route
         </button>
+          <button onClick={handleReset}>Reset progress</button>
       </div>
 
       {error && <p className={styles.error}>{error}</p>}

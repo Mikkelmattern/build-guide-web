@@ -22,10 +22,11 @@ export default function App() {
 
           {/* Everything inside RequireLogin is only for logged-in users */}
           <Route element={<RequireLogin />}>
-            <Route path="/my-guides">
-              <Route index element={<MyGuides />} />
-              <Route path=":id" element={<GuideEditor />} />
-            </Route>
+              <Route path="/my-guides">
+                  <Route index element={<MyGuides />} />
+                  <Route path=":id" element={<GuideEditor />} />
+                  <Route path=":id/edit" element={<GuideEdit />} />
+              </Route>
           </Route>
 
           <Route path="*" element={<p>Page not found</p>} />
